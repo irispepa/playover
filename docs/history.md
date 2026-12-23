@@ -56,3 +56,9 @@ An append-only log of sessions and the decisions with lasting value. Not auto-lo
 - **Updates:** `registerType: 'prompt'` with no `skipWaiting`/`clientsClaim`. A new version waits while a game is open and is applied, with one reload, on the menu (`applyUpdate` in `src/main.js`; since the Playover Home merge it applies only when `route.kind === 'home'`). The first visit isn't controlled by the service worker until the next load, but offline play works from then on. Checked in headless Chrome by rebuilding under a live page.
 - iOS often resumes a suspended home-screen app instead of relaunching it, which skips the load-time update check. So `onRegisteredSW` also calls `reg.update()` on return to the foreground, at most every 30 minutes and only when online.
 - `navigator.storage.persist()` is requested at startup.
+
+## 2026-12-23 · Also served from the home server
+- Playover now also runs at https://playover.irispepa.com (home Wi-Fi or Tailscale only). GitHub Pages stays up; relative paths let one build work at both addresses.
+- `deploy.json` tells `deploy-service` how to build it. `"auto_deploy": true` means a push to `main` reaches the home server within about 2 minutes. That path runs only the build, not `npm test`; the Pages workflow still runs the tests.
+- Saves belong to one address, so progress on GitHub Pages does not carry over.
+- Checked over HTTPS in headless Chrome: Home lists all nine games, Everbrook starts, relaunches offline, and offers Continue after closing and reopening. Not checked on a phone.

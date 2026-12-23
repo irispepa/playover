@@ -12,6 +12,8 @@
 - `docs/history.md` — lasting game architecture, testing lessons and tutorial decisions.
 - `docs/wishlist.md` — deferred game features; keep them outside this Home task.
 
+- Live builds: https://playover.irispepa.com (home network) and https://irispepa.github.io/playover/. A push to `main` updates both; see the last entry in `docs/history.md`.
+
 ## Plan / Spec
 `docs/playover-home/IMPLEMENTATION.md`. Reviewed implementation is committed. Physical iPhone acceptance remains unverified. The approved information-sheet follow-up is committed and merged into main.
 
