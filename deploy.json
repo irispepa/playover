@@ -1,0 +1,8 @@
+{
+  "type": "node",
+  "domain": "playover.irispepa.com",
+  "root": "dist",
+  "build": "npm ci && npm run build",
+  "spa": false,
+  "auto_deploy": true
+}
